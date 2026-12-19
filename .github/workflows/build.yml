@@ -1,0 +1,35 @@
+
+name: Buat APK OS27
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ekstrak proyek
+        run: unzip -q OS27-Installable-Build-Kit.zip
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Kompilasi APK
+        run: |
+          cd OS27-Android-Project
+          gradle assembleDebug
+
+      - name: Simpan APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OS27-APK
+          path: OS27-Android-Project/app/build/outputs/apk/debug/app-debug.apk
+          
